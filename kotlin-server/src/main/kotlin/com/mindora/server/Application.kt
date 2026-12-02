@@ -4,6 +4,7 @@ import com.mindora.server.auth.AUTH_JWT
 import com.mindora.server.auth.configureAuth
 import com.mindora.server.config.AppConfig
 import com.mindora.server.db.Database
+import com.mindora.server.routes.dashboardRoutes
 import com.mindora.server.routes.healthRoutes
 import com.mindora.server.routes.meRoutes
 import com.mindora.server.routes.sessionRoutes
@@ -78,6 +79,7 @@ fun Application.mindoraModule(jwtSecret: String, db: Database) {
             taskRoutes(db)
             sessionRoutes(db)
             statsRoutes(db)
+            dashboardRoutes(db)
         }
     }
 }
