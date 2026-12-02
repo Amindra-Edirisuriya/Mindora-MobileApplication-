@@ -56,3 +56,10 @@ Every `/api/*` route except `/api/health/db` needs the header
 |---|---|---|
 | GET | `/api/health/db` | Database check |
 | GET | `/api/me` | Returns the `userId` inside the token |
+| GET | `/api/tasks?filter=all\|today\|upcoming\|done&utcOffset=330` | List tasks + open/done counts |
+| POST | `/api/tasks` | Create `{ title, priority, dueAt?, plannedSessions? }` |
+| PATCH | `/api/tasks/{id}` | Update any of `{ title, priority, dueAt, clearDueAt, plannedSessions, isDone }` |
+| DELETE | `/api/tasks/{id}` | Delete a task |
+
+`utcOffset` is the phone's offset from UTC in minutes, so "today" matches the
+user's clock. Dates are ISO-8601 in UTC, e.g. `2026-12-02T11:30:00Z`.
