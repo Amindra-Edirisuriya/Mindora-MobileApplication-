@@ -63,6 +63,7 @@ Every `/api/*` route except `/api/health/db` needs the header
 | POST | `/api/sessions` | Save a focus session `{ taskId?, mode, durationSeconds, startedAt? }` |
 | GET | `/api/sessions?limit=20` | Recent sessions, newest first |
 | GET | `/api/stats/weekly?utcOffset=330&weeksAgo=0` | Focus time per day (Mon–Sun), total, change vs last week, tasks done, sessions |
+| GET | `/api/dashboard?utcOffset=330` | Home screen: name, focus today, due/done counts, up next, today's tasks |
 
 `utcOffset` is the phone's offset from UTC in minutes, so "today" matches the
 user's clock. Dates are ISO-8601 in UTC, e.g. `2026-12-02T11:30:00Z`.
