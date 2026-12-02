@@ -19,6 +19,10 @@ class AppState {
   /// Task picked for the next focus session (null = no linked task).
   static final focusTask = ValueNotifier<FocusTask?>(null);
 
+  /// Pomodoro lengths in minutes (Profile / Settings can change them).
+  static final focusMinutes = ValueNotifier<int>(25);
+  static final breakMinutes = ValueNotifier<int>(5);
+
   /// Bumped whenever tasks or sessions change, so other screens can reload.
   static final dataVersion = ValueNotifier<int>(0);
 
