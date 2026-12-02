@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mindora/app_state.dart';
@@ -6,7 +7,11 @@ import 'package:mindora/screens/app_shell.dart';
 import 'package:mindora/theme/mindora_theme.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    // No saved token; tabs that call the server just show their error state.
+    FlutterSecureStorage.setMockInitialValues({});
+  });
   setUp(() => AppState.tab.value = AppTab.home);
 
   Widget app() => MaterialApp(theme: MindoraTheme.light(), home: const AppShell());
