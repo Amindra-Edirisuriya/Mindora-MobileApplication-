@@ -60,6 +60,8 @@ Every `/api/*` route except `/api/health/db` needs the header
 | POST | `/api/tasks` | Create `{ title, priority, dueAt?, plannedSessions? }` |
 | PATCH | `/api/tasks/{id}` | Update any of `{ title, priority, dueAt, clearDueAt, plannedSessions, isDone }` |
 | DELETE | `/api/tasks/{id}` | Delete a task |
+| POST | `/api/sessions` | Save a focus session `{ taskId?, mode, durationSeconds, startedAt? }` |
+| GET | `/api/sessions?limit=20` | Recent sessions, newest first |
 
 `utcOffset` is the phone's offset from UTC in minutes, so "today" matches the
 user's clock. Dates are ISO-8601 in UTC, e.g. `2026-12-02T11:30:00Z`.
