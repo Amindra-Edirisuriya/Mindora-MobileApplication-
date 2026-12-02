@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../theme/mindora_theme.dart';
 import '../widgets/mindora_widgets.dart';
 import 'focus_page.dart';
+import 'stats_page.dart';
 import 'tasks_page.dart';
 
 /// Main screen after login: the five tabs from the prototype with the bottom nav.
@@ -22,7 +23,7 @@ class AppShell extends StatelessWidget {
         AppTab.home => const ComingSoon(title: 'Dashboard'),
         AppTab.tasks => const TasksPage(),
         AppTab.focus => const FocusPage(),
-        AppTab.stats => const ComingSoon(title: 'Productivity'),
+        AppTab.stats => const StatsPage(),
         _ => const ComingSoon(title: 'More'),
       };
 
