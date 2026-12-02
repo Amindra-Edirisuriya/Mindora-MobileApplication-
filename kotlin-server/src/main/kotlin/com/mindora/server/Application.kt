@@ -7,6 +7,7 @@ import com.mindora.server.db.Database
 import com.mindora.server.routes.dashboardRoutes
 import com.mindora.server.routes.healthRoutes
 import com.mindora.server.routes.meRoutes
+import com.mindora.server.routes.profileRoutes
 import com.mindora.server.routes.sessionRoutes
 import com.mindora.server.routes.statsRoutes
 import com.mindora.server.routes.taskRoutes
@@ -80,6 +81,7 @@ fun Application.mindoraModule(jwtSecret: String, db: Database) {
             sessionRoutes(db)
             statsRoutes(db)
             dashboardRoutes(db)
+            profileRoutes(db)
         }
     }
 }
