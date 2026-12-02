@@ -36,14 +36,24 @@ class AppState {
 
   /// Deletes the saved token and goes back to the login screen.
   static Future<void> logout() async {
-    await AuthService.logout();
-    tab.value = AppTab.home;
-    focusTask.value = null;
-    navigatorKey.currentState?.pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const LoginPage()),
-      (_) => false,
-    );
+    // Several tabs can get "token expired" at the same moment; log out once.
+    if (_loggingOut) return;
+    _loggingOut = true;
+    try {
+      await AuthService.logout();
+      tab.value = AppTab.home;
+      focusTask.value = null;
+      themeMode.value = ThemeMode.light;
+      navigatorKey.currentState?.pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const LoginPage()),
+        (_) => false,
+      );
+    } finally {
+      _loggingOut = false;
+    }
   }
+
+  static bool _loggingOut = false;
 }
 
 class AppTab {
