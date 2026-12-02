@@ -6,6 +6,7 @@ import com.mindora.server.config.AppConfig
 import com.mindora.server.db.Database
 import com.mindora.server.routes.healthRoutes
 import com.mindora.server.routes.meRoutes
+import com.mindora.server.routes.taskRoutes
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -72,6 +73,7 @@ fun Application.mindoraModule(jwtSecret: String, db: Database) {
         healthRoutes(db)
         authenticate(AUTH_JWT) {
             meRoutes()
+            taskRoutes(db)
         }
     }
 }

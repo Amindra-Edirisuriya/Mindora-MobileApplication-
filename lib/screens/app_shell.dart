@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../theme/mindora_theme.dart';
 import '../widgets/mindora_widgets.dart';
+import 'tasks_page.dart';
 
 /// Main screen after login: the five tabs from the prototype with the bottom nav.
 class AppShell extends StatelessWidget {
@@ -18,7 +19,7 @@ class AppShell extends StatelessWidget {
 
   Widget _page(int index) => switch (index) {
         AppTab.home => const ComingSoon(title: 'Dashboard'),
-        AppTab.tasks => const ComingSoon(title: 'Tasks'),
+        AppTab.tasks => const TasksPage(),
         AppTab.focus => const ComingSoon(title: 'Focus'),
         AppTab.stats => const ComingSoon(title: 'Productivity'),
         _ => const ComingSoon(title: 'More'),

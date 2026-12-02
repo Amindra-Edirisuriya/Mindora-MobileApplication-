@@ -32,6 +32,26 @@ fun testDatabase(): Database {
 
 val hasTestDb: Boolean get() = !System.getenv("MINDORA_TEST_DB_URL").isNullOrBlank()
 
+/** Empties every table, then creates one user and returns its id. Needs MINDORA_TEST_DB_URL. */
+suspend fun freshUser(db: Database, name: String = "Nimal Perera", email: String = "nimal@uni.lk"): Int {
+    db.update("TRUNCATE users, tasks, focus_sessions, user_settings RESTART IDENTITY CASCADE")
+    return db.queryOne(
+        "INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, 'x') RETURNING id",
+        name,
+        email,
+    ) { it.getInt("id") }!!
+}
+
+/** Runs a test only when a test database is configured; otherwise it is skipped. */
+fun dbTest(block: suspend ApplicationTestBuilder.(db: Database) -> Unit) {
+    if (!hasTestDb) {
+        println("Skipped: set MINDORA_TEST_DB_URL to run database tests")
+        return
+    }
+    val db = testDatabase()
+    mindoraTest(db) { block(db) }
+}
+
 fun mindoraTest(db: Database = testDatabase(), block: suspend ApplicationTestBuilder.() -> Unit) =
     testApplication {
         application { mindoraModule(TEST_SECRET, db) }
