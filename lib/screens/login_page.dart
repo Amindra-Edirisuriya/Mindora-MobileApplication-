@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../theme/mindora_colors.dart';
+import 'app_shell.dart';
 import 'register.dart';
 import 'forgotpassword.dart';
 
@@ -121,7 +122,10 @@ class _LoginPageState extends State<LoginPage> {
           ),
         );
 
-        // Your teammate's Home Screen can be opened here later.
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const AppShell()),
+          (_) => false,
+        );
       } else {
         final message = data is Map ? data['message']?.toString() : null;
 
