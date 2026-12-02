@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../theme/mindora_theme.dart';
 import '../widgets/mindora_widgets.dart';
+import 'dashboard_page.dart';
 import 'focus_page.dart';
 import 'stats_page.dart';
 import 'tasks_page.dart';
@@ -20,7 +21,7 @@ class AppShell extends StatelessWidget {
   ];
 
   Widget _page(int index) => switch (index) {
-        AppTab.home => const ComingSoon(title: 'Dashboard'),
+        AppTab.home => const DashboardPage(),
         AppTab.tasks => const TasksPage(),
         AppTab.focus => const FocusPage(),
         AppTab.stats => const StatsPage(),
